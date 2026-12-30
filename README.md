@@ -150,7 +150,7 @@ The scoring system is intended to consider:
 
 
 
-The final scoring formula will be documented after implementation and testing.
+The current scoring formula is **250 points per correct action, +10 points per second remaining, and −75 points per mistake**, with a minimum score of zero.
 
 
 
@@ -162,21 +162,21 @@ The final scoring formula will be documented after implementation and testing.
 
 |---|---|---|
 
-| Main menu | Start and navigate the game | Planned |
+| Main menu | Start and navigate the game | Implemented |
 
-| Caller role | Display mission briefing | Planned |
+| Caller role | Display mission briefing | Implemented |
 
-| Operator role | Provide action interface | Planned |
+| Operator role | Provide action interface | Implemented |
 
-| Mission system | Deliver different challenges | Planned |
+| Mission system | Deliver different challenges | Partial — one mission, BLACKOUT PROTOCOL |
 
-| Timer | Create time pressure | Planned |
+| Timer | Create time pressure | Implemented — 60 seconds |
 
-| Scoring system | Evaluate team performance | Planned |
+| Scoring system | Evaluate team performance | Implemented |
 
 | Difficulty progression | Increase challenge | Planned |
 
-| Results screen | Show team performance | Planned |
+| Results screen | Show team performance | Implemented |
 
 | Local leaderboard | Track scores on the device | Planned |
 
@@ -186,7 +186,7 @@ The final scoring formula will be documented after implementation and testing.
 
 | Offline operation | Play without internet | Planned |
 
-| Replay/reset | Start another session quickly | Planned |
+| Replay/reset | Start another session quickly | Implemented |
 
 
 
@@ -226,7 +226,7 @@ We will keep the architecture as simple as possible while ensuring the game is r
 
 
 
-This is the planned stack, not a claim that these tools or dependencies have already been installed or used.
+The current playable milestone uses React, Vite, JavaScript, and CSS, without a separate game framework or additional dependencies. LocalStorage and audio remain unimplemented plans.
 
 
 
@@ -370,17 +370,17 @@ comms-clutch/
 
 \- \[ ] Install and configure JetBrains WebStorm.
 
-\- \[ ] Create the project using the selected stack.
+\- \[x] Create the project using the selected stack.
 
-\- \[ ] Initialize Git.
+\- \[x] Initialize Git.
 
-\- \[ ] Create the initial folder structure.
+\- \[x] Create the initial folder structure.
 
 \- \[ ] Install only required dependencies.
 
-\- \[ ] Run the application locally.
+\- \[x] Run the application locally.
 
-\- \[ ] Push the initial project to GitHub.
+\- \[x] Push the initial project to GitHub.
 
 
 
@@ -388,17 +388,17 @@ comms-clutch/
 
 
 
-\- \[ ] Finalize the main gameplay loop.
+\- \[x] Finalize the main gameplay loop.
 
-\- \[ ] Define Caller and Operator responsibilities.
+\- \[x] Define Caller and Operator responsibilities.
 
-\- \[ ] Design the mission briefing.
+\- \[x] Design the mission briefing.
 
-\- \[ ] Design the Operator action interface.
+\- \[x] Design the Operator action interface.
 
-\- \[ ] Define mission completion rules.
+\- \[x] Define mission completion rules.
 
-\- \[ ] Define the scoring formula.
+\- \[x] Define the scoring formula.
 
 \- \[ ] Create a simple game-flow diagram.
 
@@ -408,23 +408,25 @@ comms-clutch/
 
 
 
-\- \[ ] Implement the main menu.
+\- \[x] Implement the main menu.
 
 \- \[ ] Implement game setup.
 
-\- \[ ] Implement Caller interface.
+\- \[x] Implement Caller interface.
 
-\- \[ ] Implement Operator interface.
+\- \[x] Implement Operator interface.
 
-\- \[ ] Implement mission data and mission selection.
+\- \[x] Implement mission data.
 
-\- \[ ] Connect both roles to the same game session.
+\- \[ ] Implement mission selection and additional missions.
 
-\- \[ ] Implement action validation.
+\- \[x] Connect both roles to the same game session.
 
-\- \[ ] Implement the countdown timer.
+\- \[x] Implement action validation.
 
-\- \[ ] Implement mission success and failure conditions.
+\- \[x] Implement the countdown timer.
+
+\- \[x] Implement mission success and failure conditions.
 
 
 
@@ -432,17 +434,17 @@ comms-clutch/
 
 
 
-\- \[ ] Implement scoring.
+\- \[x] Implement scoring.
 
-\- \[ ] Track correct and incorrect actions.
+\- \[x] Track correct and incorrect actions.
 
-\- \[ ] Track completion time.
+\- \[x] Track time remaining at mission end.
 
 \- \[ ] Implement difficulty progression.
 
-\- \[ ] Implement results screen.
+\- \[x] Implement results screen.
 
-\- \[ ] Add replay functionality.
+\- \[x] Add replay functionality.
 
 
 
@@ -450,7 +452,7 @@ comms-clutch/
 
 
 
-\- \[ ] Improve first-time player instructions.
+\- \[x] Improve first-time player instructions.
 
 \- \[ ] Implement spectator mode.
 
@@ -458,7 +460,7 @@ comms-clutch/
 
 \- \[ ] Implement one-player practice if time permits.
 
-\- \[ ] Ensure a quick reset between sessions.
+\- \[x] Ensure a quick reset between sessions.
 
 \- \[ ] Test the complete experience without internet.
 
@@ -468,11 +470,11 @@ comms-clutch/
 
 
 
-\- \[ ] Create a consistent visual identity.
+\- \[x] Create a consistent visual identity.
 
-\- \[ ] Improve responsive layouts.
+\- \[x] Improve responsive layouts.
 
-\- \[ ] Add appropriate feedback and animations.
+\- \[x] Add appropriate feedback and animations.
 
 \- \[ ] Add original audio if useful.
 
@@ -480,7 +482,7 @@ comms-clutch/
 
 \- \[ ] Fix gameplay and interface bugs.
 
-\- \[ ] Test the complete game from start to finish.
+\- \[x] Test the complete game from start to finish.
 
 
 
@@ -526,33 +528,27 @@ We will test the game as a real player would use it.
 
 |---|---|---|
 
-| Launch game | Main menu appears | Not tested |
+| Menu and start | Menu and mission start work | Passed — manual check 1 |
 
-| Start session | Game setup works | Not tested |
+| Caller briefing | Private briefing opens and shows the four-action sequence | Passed — manual check 2 |
 
-| Select Caller | Caller interface opens | Not tested |
+| Role handoff | Operator screen does not show Caller’s secret sequence | Passed — manual check 3 |
 
-| Select Operator | Operator interface opens | Not tested |
+| Correct sequence | Four actions complete the mission and scoring works | Passed — manual check 4 |
 
-| Start mission | Mission begins correctly | Not tested |
+| Incorrect action | Mistake increments; progress stays unchanged and error feedback appears | Passed — manual check 5 |
 
-| Send instructions | Operator can act on the information | Not tested |
-
-| Correct action | Correct action is accepted | Not tested |
-
-| Incorrect action | Mistake is handled correctly | Not tested |
-
-| Timer expires | Mission ends correctly | Not tested |
-
-| Complete mission | Results are displayed | Not tested |
-
-| Replay | New session starts cleanly | Not tested |
+| Timeout and replay | Failure results appear; replay resets briefing, timer, mistakes, and progress | Passed — manual check 6 |
 
 | Offline test | Core gameplay works without internet | Not tested |
 
 
 
-Testing status will be updated using actual results.
+Successful manual run: **1,380 score**, **100% accuracy**, **4/4 correct actions**, **0 mistakes**, and **38 seconds remaining**.
+
+Timeout manual run: **0 score**, **0% accuracy**, **0/4 correct actions**, **0 mistakes**, and **0 seconds remaining**. No gameplay bugs were found in the six manual browser checks.
+
+`npm run lint` and `npm run build` both passed. These are command-line checks; no automated gameplay tests or browser automation were run. Offline operation remains untested.
 
 
 
@@ -736,13 +732,13 @@ We will record major development decisions and milestones here.
 
 | 30 Dec 2026 | Project concept and development plan | Initial planning |
 
-| — | Project setup | Pending |
+| 30 Dec 2026 | Project setup | React + Vite project initialized and pushed to GitHub |
 
-| — | Core gameplay | Pending |
+| 30 Dec 2026 | BLACKOUT PROTOCOL core gameplay | First playable loop implemented: Caller briefing, verbal handoff, Operator actions, countdown, validation, outcomes, and replay |
 
-| — | Scoring and results | Pending |
+| 30 Dec 2026 | Scoring and results | Manual success run scored 1,380; timeout and replay reset also verified |
 
-| — | Testing and polishing | Pending |
+| 30 Dec 2026 | Testing and polishing | Six manual browser checks passed; lint and build passed; no gameplay bugs found |
 
 | — | Final submission | Pending |
 
@@ -752,13 +748,15 @@ We will record major development decisions and milestones here.
 
 
 
-\*\*Current stage: Planning and repository preparation.\*\*
+\*\*Current stage: First playable BLACKOUT PROTOCOL milestone implemented and manually verified.\*\*
 
 
 
 No gameplay feature should be considered implemented until it is present in the repository and verified.
 
 
+
+The current build contains one playable mission. Additional missions, difficulty progression, offline verification, spectator mode, local leaderboard, practice mode, and final submission preparation remain pending.
 
 The development checklist and this README will be updated as work progresses.
 
