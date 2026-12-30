@@ -184,7 +184,7 @@ The current scoring formula is **250 points per correct action, +10 points per s
 
 | One-player practice | Learn the gameplay alone | Planned |
 
-| Offline operation | Play without internet | Planned |
+| Offline operation | Play without internet | Implemented — manually verified offline |
 
 | Replay/reset | Start another session quickly | Implemented |
 
@@ -462,7 +462,7 @@ comms-clutch/
 
 \- \[x] Ensure a quick reset between sessions.
 
-\- \[ ] Test the complete experience without internet.
+\- \[x] Test the complete experience without internet.
 
 
 
@@ -490,11 +490,11 @@ comms-clutch/
 
 
 
-\- \[ ] Run a clean installation.
+\- \[x] Run a clean installation.
 
 \- \[ ] Verify all important features.
 
-\- \[ ] Test offline functionality.
+\- \[x] Test offline functionality.
 
 \- \[ ] Update documentation.
 
@@ -528,19 +528,19 @@ We will test the game as a real player would use it.
 
 |---|---|---|
 
-| Menu and start | Menu and mission start work | Passed — manual check 1 |
+| Menu and start | Menu and mission start work | Passed — manual offline check 1 |
 
-| Caller briefing | Private briefing opens and shows the four-action sequence | Passed — manual check 2 |
+| Caller briefing | Private briefing opens and shows the four-action sequence | Passed — manual offline check 2 |
 
-| Role handoff | Operator screen does not show Caller’s secret sequence | Passed — manual check 3 |
+| Role handoff | Operator screen does not show Caller’s secret sequence | Passed — manual offline check 3 |
 
-| Correct sequence | Four actions complete the mission and scoring works | Passed — manual check 4 |
+| Correct sequence | Four actions complete the mission and scoring works | Passed — manual offline check 4 |
 
-| Incorrect action | Mistake increments; progress stays unchanged and error feedback appears | Passed — manual check 5 |
+| Incorrect action | Mistake increments; progress stays unchanged and error feedback appears | Passed — manual offline check 5 |
 
-| Timeout and replay | Failure results appear; replay resets briefing, timer, mistakes, and progress | Passed — manual check 6 |
+| Timeout and replay | Failure results appear; replay resets briefing, timer, mistakes, and progress | Passed — manual offline check 6 |
 
-| Offline test | Core gameplay works without internet | Not tested |
+| Offline test | Core gameplay works without internet | Passed — all six scenarios tested manually with internet disconnected |
 
 
 
@@ -548,7 +548,9 @@ Successful manual run: **1,380 score**, **100% accuracy**, **4/4 correct actions
 
 Timeout manual run: **0 score**, **0% accuracy**, **0/4 correct actions**, **0 mistakes**, and **0 seconds remaining**. No gameplay bugs were found in the six manual browser checks.
 
-`npm run lint` and `npm run build` both passed. These are command-line checks; no automated gameplay tests or browser automation were run. Offline operation remains untested.
+Offline verification: `npm ci` and `npm run build` completed successfully. With internet fully disconnected, `npm run preview -- --host 127.0.0.1` served the game at `http://127.0.0.1:4173`; fonts, styling, layout, timer, and gameplay controls worked, and all six gameplay scenarios above passed. This was manual testing; no automated browser tests were run.
+
+`npm run lint` and `npm run build` both passed. These are command-line checks; no automated gameplay tests or browser automation were run.
 
 
 
@@ -740,6 +742,8 @@ We will record major development decisions and milestones here.
 
 | 30 Dec 2026 | Testing and polishing | Six manual browser checks passed; lint and build passed; no gameplay bugs found |
 
+| 31 Dec 2026 | Offline verification | `npm ci` and build passed; production preview and all six manual gameplay scenarios worked with internet disconnected; no browser automation was run |
+
 | — | Final submission | Pending |
 
 
@@ -748,7 +752,7 @@ We will record major development decisions and milestones here.
 
 
 
-\*\*Current stage: First playable BLACKOUT PROTOCOL milestone implemented and manually verified.\*\*
+\*\*Current stage: First playable BLACKOUT PROTOCOL milestone implemented, manually verified, and confirmed playable offline.\*\*
 
 
 
@@ -756,7 +760,7 @@ No gameplay feature should be considered implemented until it is present in the 
 
 
 
-The current build contains one playable mission. Additional missions, difficulty progression, offline verification, spectator mode, local leaderboard, practice mode, and final submission preparation remain pending.
+The current build contains one playable mission. Additional missions, difficulty progression, spectator mode, local leaderboard, practice mode, and final submission preparation remain pending.
 
 The development checklist and this README will be updated as work progresses.
 
